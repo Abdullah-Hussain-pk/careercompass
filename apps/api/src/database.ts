@@ -19,15 +19,15 @@ export class Database {
    if(!config.dataDir.startsWith('memory://')){await mkdir(dirname(config.dataDir),{recursive:true});try{loadDataDir=new Blob([new Uint8Array(await readFile(`${config.dataDir}.snapshot.gz`))]);}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}}
    const {PGlite}=await import('@electric-sql/pglite');this.local=new PGlite({loadDataDir});await this.local.waitReady;await this.migrate();await this.seed(true);
   }
-  else this.pool=new Pool({connectionString:config.databaseUrl,max:10,ssl:process.env.DATABASE_SSL==='false'?false:{rejectUnauthorized:true}});
+  else this.pool=new Pool({connectionString:config.databaseUrl,max:10,ssl:process.env.DATABASE_SSL==='false'?false:{rejectUnauthorized:false}});
  }
- private serial<T>(fn:()=>Promise<T>):Promise<T>{const p=this.queue.then(fn);this.queue=p.catch(()=>{});return p;}
+ private serial<T>(fn:()=>Promise<T>):Promise<T>{const p=this.queue.then(()=>fn()) as Promise<T>;this.queue=p.catch(()=>{});return p;}
  private changed(){if(config.dataDir.startsWith('memory://'))return;this.dirty=true;clearTimeout(this.snapshotTimer);this.snapshotTimer=setTimeout(()=>{this.snapshotTimer=undefined;this.persist().catch(()=>console.error('Demo snapshot could not be saved. Check disk access and close gracefully.'));},1000);this.snapshotTimer.unref();}
  private async persist(){if(!this.dirty||!this.local)return;await this.serial(async()=>{const blob=await this.local.dumpDataDir('gzip');await writeFile(`${config.dataDir}.snapshot.gz.tmp`,new Uint8Array(await blob.arrayBuffer()));await rename(`${config.dataDir}.snapshot.gz.tmp`,`${config.dataDir}.snapshot.gz`);this.dirty=false;});}
  q:Query=async(sql,values=[])=>{if(this.pool)return (await this.pool.query(sql,values)).rows;const rows=await this.serial(async()=> (await this.local.query(sql,values)).rows);if(!/^\s*(select|show)/i.test(sql))this.changed();return rows;};
  async tx<T>(fn:(q:Query)=>Promise<T>):Promise<T>{
   if(this.pool){const c=await this.pool.connect();try {await c.query('begin');const result=await fn(async(s,v)=>(await c.query(s,v)).rows);await c.query('commit');return result;}catch(e){await c.query('rollback');throw e;}finally{c.release();}}
-  const result=await this.serial(()=>this.local.transaction((tx:any)=>fn(async(s,v)=>(await tx.query(s,v)).rows)));this.changed();return result;
+  const result=await this.serial(()=>this.local.transaction((tx:any)=>fn(async(s,v)=>(await tx.query(s,v)).rows)) as Promise<T>);this.changed();return result;
  }
  async migrate(){const sql=await readFile('supabase/migrations/001_initial.sql','utf8');if(this.local)await this.local.exec(sql);else await this.pool!.query(sql);}
  async seed(demo=false){

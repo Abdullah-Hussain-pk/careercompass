@@ -63,7 +63,7 @@ export async function createApp(){
  validateConfig();const app=await NestFactory.create(AppModule,{logger:process.env.NODE_ENV==='test'?false:['error','warn','log']});
  await app.get(Database).init();
  app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'","'unsafe-inline'"],imgSrc:["'self'",'data:'],connectSrc:["'self'"],fontSrc:["'self'"]}}}));
- const origins=!config.production&&config.mode==='demo'?[config.origin,'http://localhost:5174','http://127.0.0.1:5174']:[config.origin];
+ const origins=!config.production?[config.origin,'http://localhost:5174','http://127.0.0.1:5174']:[config.origin];
  app.use(cookieParser());app.enableCors({origin:origins,credentials:true,allowedHeaders:['Content-Type','X-CareerCompass'],methods:['GET','POST','PUT','PATCH','DELETE','OPTIONS']});
  const buckets=new Map<string,{n:number;until:number}>();
  app.use('/api',(req:Request,res:Response,next:NextFunction)=>{

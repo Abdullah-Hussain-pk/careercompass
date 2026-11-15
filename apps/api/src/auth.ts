@@ -31,16 +31,35 @@ export class AuthService {
  async register(body:unknown,res:Response){
   const p=credentials.extend({name:z.string().trim().min(2).max(80)}).strict().parse(body);
   if(config.mode==='supabase'){
-   const result=await this.supa('signup',{email:p.email,password:p.password,data:{name:p.name}});
-   if(!result.access_token)return {message:'Check your email to confirm your account, then sign in.'};
-   this.cookies(res,result.access_token,result.refresh_token);await this.ensureProfile(result.user);
-   return {user:await this.byId(result.user.id)};
+   const existing=await this.findSupabaseUser(p.email);
+   if(existing){
+    const token=await this.supa('token?grant_type=password',{email:p.email,password:p.password}).catch(()=>{throw new BadRequestException('An account with this email already exists. Sign in instead.');});
+    if(!(existing.email_confirmed_at||existing.confirmed_at))await this.supa(`admin/users/${existing.id}`,{email_confirm:true},undefined,true,'PUT');
+    this.cookies(res,token.access_token,token.refresh_token);await this.ensureProfile(token.user??existing);
+    return {user:await this.byId((token.user??existing).id)};
+   }
+   const created=await this.supa('admin/users',{email:p.email,password:p.password,email_confirm:true,user_metadata:{name:p.name}},undefined,true);
+   const user=created.user??created;
+   const token=await this.supa('token?grant_type=password',{email:p.email,password:p.password});
+   this.cookies(res,token.access_token,token.refresh_token);await this.ensureProfile(token.user??user);
+   return {user:await this.byId((token.user??user).id)};
   }
   if((await this.db.q('select id from profiles where email=$1',[p.email])).length)throw new BadRequestException('An account with this email already exists.');
   const id=randomUUID();await this.db.q('insert into profiles(id,email,name,password_hash) values($1,$2,$3,$4)',[id,p.email,p.name,await bcrypt.hash(p.password,12)]);
   this.cookies(res,jwt.sign({sub:id},config.secret,{expiresIn:'30m',issuer:'careercompass-demo'}));return {user:await this.byId(id)};
  }
  private async ensureProfile(u:any){await this.db.q('insert into profiles(id,email,name) values($1,$2,$3) on conflict(id) do nothing',[u.id,u.email,(String(u.user_metadata?.name||'Student')).slice(0,80)]);}
+ private async findSupabaseUser(email:string){
+  let page=1;
+  for(;;){
+   const r=await this.supa(`admin/users?page=${page}&per_page=200`,undefined,undefined,true);
+   const users=r.users??[];
+   const found=users.find((u:any)=>String(u.email).toLowerCase()===email);
+   if(found)return found;
+   if(users.length<200)return null;
+   page++;
+  }
+ }
  async login(body:unknown,res:Response){
   const p=credentials.strict().parse(body);
   if(config.mode==='supabase'){
