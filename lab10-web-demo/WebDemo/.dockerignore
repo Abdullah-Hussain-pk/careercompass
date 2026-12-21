@@ -1,0 +1,9 @@
+classes
+*.jar
+*.class
+.git
+.env
+.env.*
+*.pem
+*.key
+*.log
