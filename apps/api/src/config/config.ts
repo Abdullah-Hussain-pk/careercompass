@@ -23,6 +23,9 @@ export const config = {
   databaseUrl: process.env.DATABASE_URL ?? '',
   secure: process.env.COOKIE_SECURE === 'true',
   production: process.env.NODE_ENV === 'production',
+  // CHANGE HERE: host/port where the separate chatbot TCP socket server listens.
+  chatbotHost: process.env.CHATBOT_HOST ?? '127.0.0.1',
+  chatbotPort: Number(process.env.CHATBOT_PORT ?? 5000),
 };
 /** Stops the server at start-up if the .env settings are unsafe or incomplete. */
 export function validateConfig() {

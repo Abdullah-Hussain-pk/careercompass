@@ -12,7 +12,7 @@ Copy-Item .env.example .env
 npm.cmd run dev
 ```
 
-Open **http://localhost:5174**. The API listens on port 4001. Wait for both processes to report ready on first startup. No Supabase account or Docker installation is needed for the demo. Use the four demo workspace buttons on the sign-in page.
+Open **http://localhost:5174**. The API listens on port 4001 and the Career Assistant TCP socket server listens on `127.0.0.1:5000` (never exposed to the browser). Wait for all three processes to report ready on first startup. No Supabase account or Docker installation is needed for the demo. Use the four demo workspace buttons on the sign-in page.
 
 | Role | Email |
 | --- | --- |
@@ -27,7 +27,7 @@ Demo data runs in embedded PostgreSQL and is saved to `.data/demo.snapshot.gz` a
 
 ## Included workflows
 
-- Students: registration, optional academic profile, 48 RIASEC activities, 16 skill ratings, saved assessment drafts, top-10 career matches, three score contributions, relevant/not-relevant feedback with optional ratings, skill roadmaps and progress, booking, consent withdrawal and account deletion.
+- Students: registration, optional academic profile, 48 RIASEC activities, 16 skill ratings, saved assessment drafts, top-10 career matches, three score contributions, relevant/not-relevant feedback with optional ratings, skill roadmaps and progress, booking, consent withdrawal, rule-based Career Assistant chatbot (TCP socket server) and account deletion.
 - Counsellors: 30-minute availability, sessions, consent-gated assessment context and private session notes.
 - Industry experts: structured profile proposals with supporting sources and approval status.
 - Administrators: career creation/editing/deactivation, expert moderation, role assignment, editable scoring weights and operational analytics.
@@ -74,16 +74,29 @@ npm.cmd run build
 # Configure APP_MODE=supabase, NODE_ENV=production, COOKIE_SECURE=true
 # Set WEB_ORIGIN to your exact public HTTPS origin and supply server secrets.
 npm.cmd start
+# In a second terminal/process (or sidecar container) for the Career Assistant:
+npm.cmd run start:chatbot
 ```
 
-Production refuses demo mode and insecure cookies. `HOST` defaults to `0.0.0.0` in production and loopback in development. `PORT` defaults to 4001. The Dockerfile builds the API and web targets (`dist/api`, `dist/web`) and starts the API by default.
+Production refuses demo mode and insecure cookies. `HOST` defaults to `0.0.0.0` in production and loopback in development. `PORT` defaults to 4001. `CHATBOT_HOST` defaults to `127.0.0.1` and `CHATBOT_PORT` defaults to `5000`. The Dockerfile builds all three targets (`dist/api`, `dist/chatbot`, `dist/web`) and starts the API by default; run the chatbot as a second process/container (`node dist/chatbot/apps/chatbot/src/server.js`) so the browser can use the Career Assistant (if it is not running, the rest of the app keeps working and the assistant returns a friendly 503).
+
+### Career Assistant socket demo (CLI)
+
+With the chatbot server running (`npm.cmd run dev:chatbot` or `npm.cmd run dev`), run the standalone CLI client ported from the Socket Programming Lab:
+
+```powershell
+npm.cmd run chatbot:client
+```
+
+Protocol (one line per message): `COMMAND:base64(payload)` → `OK:base64(text)` or `ERR:message`. Splitting on the first colon only plus Base64 keeps colons and newlines in user text from breaking framing.
 
 ## Project structure
 
 ```text
 apps/web/src/         React UI: App.tsx, pages/ (by role), components/, lib/, api/, styles/
 apps/api/src/         NestJS: controllers/, auth/, services/, schemas/, database/, config/, middleware/, filters/
-packages/shared/      riasec-types, assessment-questions, skill-catalog, scoring, scoring-weights, evaluation-metrics, starter-careers.data
+apps/chatbot/src/     Rule-based TCP socket server, protocol framing, command handlers, CLI demo client
+packages/shared/      riasec-types, assessment-questions, skill-catalog, scoring, scoring-weights, evaluation-metrics, chatbot-types, starter-careers.data
 supabase/migrations/ PostgreSQL schema, constraints and RLS restrictions
 scripts/             Database setup, trusted role bootstrap and pilot evaluation
 tests/               Mathematics, API integration and snapshot tests

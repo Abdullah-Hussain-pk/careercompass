@@ -7,12 +7,15 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "dev": "concurrently -k -n API,WEB \"npm:dev:api\" \"npm:dev:web\"",
+    "dev": "concurrently -k -n API,WEB,CHATBOT \"npm:dev:api\" \"npm:dev:web\" \"npm:dev:chatbot\"",
     "dev:api": "tsx watch --tsconfig apps/api/tsconfig.json apps/api/src/main.ts",
     "dev:web": "vite --config apps/web/vite.config.ts",
-    "typecheck": "tsc -p apps/api/tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
-    "build": "npm run typecheck && tsc -p apps/api/tsconfig.build.json && vite build --config apps/web/vite.config.ts",
+    "dev:chatbot": "tsx watch --tsconfig apps/chatbot/tsconfig.json apps/chatbot/src/server.ts",
+    "chatbot:client": "tsx --tsconfig apps/chatbot/tsconfig.json apps/chatbot/src/client.ts",
+    "typecheck": "tsc -p apps/api/tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit && tsc -p apps/chatbot/tsconfig.json --noEmit",
+    "build": "npm run typecheck && tsc -p apps/api/tsconfig.build.json && tsc -p apps/chatbot/tsconfig.build.json && vite build --config apps/web/vite.config.ts",
     "start": "node dist/api/apps/api/src/main.js",
+    "start:chatbot": "node dist/chatbot/apps/chatbot/src/server.js",
     "test": "vitest run",
     "db:setup": "tsx --tsconfig apps/api/tsconfig.json scripts/run-database-setup.ts",
     "staff:role": "tsx --tsconfig apps/api/tsconfig.json scripts/assign-staff-role.ts",

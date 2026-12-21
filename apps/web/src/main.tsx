@@ -16,5 +16,6 @@ import './styles/components.css';
 import './styles/pages.css';
 import './styles/responsive.css';
 import './styles/counsellor-theme.css';
+import './styles/assistant.css';
 
 createRoot(document.getElementById('root')!).render(<App />);

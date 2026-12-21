@@ -33,6 +33,7 @@ import {
   Menu,
   LoaderCircle,
   Lightbulb,
+  MessageSquareText,
 } from 'lucide-react';
 import {
   rankCareers,
@@ -48,6 +49,7 @@ import { CareerMatchesPage } from './pages/student/CareerMatchesPage';
 import { CareerDetailPage } from './pages/student/CareerDetailPage';
 import { SkillRoadmapPage } from './pages/student/SkillRoadmapPage';
 import { ConsultationsPage } from './pages/student/ConsultationsPage';
+import { AssistantPage } from './pages/student/AssistantPage';
 import { CounsellorPage } from './pages/counsellor/CounsellorPage';
 import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
 import { KnowledgeBasePage } from './pages/admin/KnowledgeBasePage';
@@ -163,6 +165,7 @@ export function App() {
       { id: 'matches', label: 'Career matches', icon: BriefcaseBusiness },
       { id: 'roadmap', label: 'Learning roadmap', icon: Route },
       { id: 'consultations', label: 'Consultations', icon: CalendarDays },
+      { id: 'assistant', label: 'Career assistant', icon: MessageSquareText },
     ],
     counsellor: [
       { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -423,6 +426,9 @@ export function App() {
               ) : null}
               {safePage === 'consultations' ? (
                 <ConsultationsPage data={data} busy={busy} act={act} />
+              ) : null}
+              {safePage === 'assistant' && user.role === 'student' ? (
+                <AssistantPage matches={matches} hasAssessment={!!assessment} go={go} />
               ) : null}
               {user.role === 'counsellor' &&
               ['overview', 'availability', 'sessions'].includes(safePage) ? (

@@ -23,7 +23,8 @@ Every source file starts with a header comment (FILE / PURPOSE / USED BY / HOW T
 | `apps/api/src/config/` | Reads `.env` settings |
 | `apps/api/src/middleware/` | Anti-forgery check and rate limiting |
 | `apps/api/src/filters/` | Turns errors into clean messages |
-| `packages/shared/` | Code used by the website and API: questions, skills, scoring, starter careers |
+| `apps/chatbot/src/` | Multi-client TCP socket server (`server.ts`), Base64 protocol (`protocol.ts`), rule-based commands (`commands.ts`), CLI client (`client.ts`) |
+| `packages/shared/` | Code used by website, API, and chatbot: questions, skills, scoring, starter careers, chatbot types |
 | `supabase/migrations/` | SQL that creates the tables |
 | `scripts/` | Command-line helpers (setup, roles, evaluation, demo accounts) |
 | `tests/` | Automated tests |
@@ -67,6 +68,12 @@ Every source file starts with a header comment (FILE / PURPOSE / USED BY / HOW T
 | "Change an error message" | `apps/api/src/filters/http-error.filter.ts` | the `message` text |
 | "Change the server port" | `.env` | `PORT` |
 | "Change the evaluation metric" | `packages/shared/evaluation-metrics.ts` | `precisionAtK`, `ndcgAtK` |
+| "Change the chatbot's answers" | `apps/chatbot/src/commands.ts` | the handler functions (`handleCareerInfo`, `handleSkillGap`, `handleExplainMatch`, `handleRiasecHelp`, `handleBookingHelp`) |
+| "Change the socket port" | `.env` (and `.env.example`) | `CHATBOT_HOST`, `CHATBOT_PORT` (default `127.0.0.1:5000`) |
+| "Add a new chatbot command" | `packages/shared/chatbot-types.ts`, `apps/chatbot/src/commands.ts` | add ID to `CHATBOT_COMMANDS`, add a `case` in `handleCommand`, write handler |
+| "Change the chatbot timeout or user rate limit" | `apps/api/src/services/chatbot.service.ts` | `SOCKET_TIMEOUT_MS`, `CHATBOT_USER_LIMIT_PER_MINUTE` |
+| "Change the chatbot idle timeout or line cap" | `apps/chatbot/src/server.ts`, `apps/chatbot/src/protocol.ts` | `DEFAULT_IDLE_TIMEOUT_MS`, `MAX_LINE_LENGTH` |
+| "Change the assistant suggestion chips" | `apps/api/src/services/chatbot.service.ts`, `apps/web/src/pages/student/AssistantPage.tsx` | `buildSuggestions`, `initialSuggestions` |
 
 ## Data flow: one assessment from click to result
 

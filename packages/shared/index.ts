@@ -12,4 +12,5 @@ export * from './skill-catalog.js';
 export * from './scoring-weights.js';
 export * from './scoring.js';
 export * from './evaluation-metrics.js';
+export * from './chatbot-types.js';
 export { starterCareers } from './starter-careers.data.js';
