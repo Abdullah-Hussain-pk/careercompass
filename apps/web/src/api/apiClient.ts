@@ -8,6 +8,9 @@
  *  - To change the base address -> the `/api` prefix in the first fetch (Vite proxies it to port 4001, see vite.config.ts).
  *  - To change the error text when the server is down -> the "Unexpected server response" message.
  */
+/** Base URL for the backend API (empty string uses same-origin /api or Vite dev proxy). */
+const API_BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
+
 /** Calls the backend. Returns the JSON result or throws Error(message). */
 export async function api<T = any>(
   path: string,
@@ -15,14 +18,14 @@ export async function api<T = any>(
   body?: unknown,
   retry = true,
 ): Promise<T> {
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${API_BASE}/api${path}`, {
     method,
     credentials: 'include',
     headers: { 'Content-Type': 'application/json', 'X-CareerCompass': '1' },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (response.status === 401 && retry && !path.startsWith('/auth/')) {
-    const refreshed = await fetch('/api/auth/refresh', {
+    const refreshed = await fetch(`${API_BASE}/api/auth/refresh`, {
       method: 'POST',
       credentials: 'include',
       headers: { 'X-CareerCompass': '1' },
