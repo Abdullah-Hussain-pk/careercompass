@@ -11,10 +11,20 @@
 import 'dotenv/config';
 import { randomBytes } from 'node:crypto';
 /** All settings, read once from the .env file. Other files import `config`. */
+const rawOrigin = process.env.FRONTEND_URL || process.env.WEB_ORIGIN || 'http://localhost:5174';
+const allowedOrigins = rawOrigin
+  .split(',')
+  .map((item) => item.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+const rawSameSite = (process.env.COOKIE_SAMESITE ?? 'lax').toLowerCase();
+const sameSite: 'lax' | 'none' | 'strict' =
+  rawSameSite === 'none' || rawSameSite === 'strict' ? rawSameSite : 'lax';
+
 export const config = {
   mode: process.env.APP_MODE ?? 'demo',
-  port: Number(process.env.PORT ?? 4001),
-  origin: process.env.WEB_ORIGIN ?? 'http://localhost:5174',
+  port: Number(process.env.PORT ?? 3000),
+  origin: allowedOrigins[0] ?? 'http://localhost:5174',
+  allowedOrigins,
   secret: process.env.JWT_SECRET || randomBytes(48).toString('hex'),
   dataDir: process.env.DEMO_DATA_DIR ?? '.data/demo',
   supabaseUrl: process.env.SUPABASE_URL ?? '',
@@ -22,6 +32,7 @@ export const config = {
   serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY ?? '',
   databaseUrl: process.env.DATABASE_URL ?? '',
   secure: process.env.COOKIE_SECURE === 'true',
+  sameSite,
   production: process.env.NODE_ENV === 'production',
   // CHANGE HERE: host/port where the separate chatbot TCP socket server listens.
   chatbotHost: process.env.CHATBOT_HOST ?? '127.0.0.1',

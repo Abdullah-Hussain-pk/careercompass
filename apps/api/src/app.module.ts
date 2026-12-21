@@ -14,7 +14,7 @@ import { AuthService } from './auth/auth.service.js';
 import { AccessGuard } from './auth/access.guard.js';
 import { CareerService } from './services/career.service.js';
 import { ChatbotService } from './services/chatbot.service.js';
-import { HealthController } from './controllers/health.controller.js';
+import { HealthController, RootHealthController } from './controllers/health.controller.js';
 import { AuthController } from './controllers/auth.controller.js';
 import { ProfileController } from './controllers/profile.controller.js';
 import { CareersController } from './controllers/careers.controller.js';
@@ -26,6 +26,7 @@ import { ChatbotController } from './controllers/chatbot.controller.js';
 @Module({
   // CHANGE HERE: register new controllers/services in these two lists.
   controllers: [
+    RootHealthController,
     HealthController,
     AuthController,
     ProfileController,

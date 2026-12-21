@@ -32,3 +32,16 @@ export class HealthController {
     return { status: 'ok', mode: config.mode };
   }
 }
+
+/** Root-level health check (GET /health) for cloud hosting platforms like Render. */
+@Controller()
+export class RootHealthController {
+  constructor(@Inject(CareerService) private careerService: CareerService) {}
+
+  @Public()
+  @Get('health')
+  async health() {
+    await this.careerService.db.q('select 1');
+    return { status: 'ok', mode: config.mode };
+  }
+}

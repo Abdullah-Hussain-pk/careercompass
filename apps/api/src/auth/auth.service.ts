@@ -60,14 +60,24 @@ export class AuthService {
   }
   /** Sets the login cookies. CHANGE HERE: cookie lifetime (30 min access, 7 days refresh). */
   private cookies(res: Response, access: string, refresh?: string) {
-    const base = { httpOnly: true, secure: config.secure, sameSite: 'lax' as const, path: '/api' };
+    const base = {
+      httpOnly: true,
+      secure: config.secure,
+      sameSite: config.sameSite,
+      path: '/api',
+    };
     res.cookie('cc_access', access, { ...base, maxAge: 30 * 60 * 1000 });
     if (refresh) res.cookie('cc_refresh', refresh, { ...base, maxAge: 7 * 24 * 60 * 60 * 1000 });
   }
   /** Removes the login cookies (log out). */
   clear(res: Response) {
     for (const c of ['cc_access', 'cc_refresh'])
-      res.clearCookie(c, { httpOnly: true, secure: config.secure, sameSite: 'lax', path: '/api' });
+      res.clearCookie(c, {
+        httpOnly: true,
+        secure: config.secure,
+        sameSite: config.sameSite,
+        path: '/api',
+      });
   }
   /** Creates a new student account and signs them in. */
   async register(body: unknown, res: Response) {

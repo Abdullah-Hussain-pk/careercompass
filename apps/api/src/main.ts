@@ -39,17 +39,25 @@ export async function createApp() {
           scriptSrc: ["'self'"],
           styleSrc: ["'self'", "'unsafe-inline'"],
           imgSrc: ["'self'", 'data:'],
-          connectSrc: ["'self'"],
+          connectSrc: ["'self'", ...config.allowedOrigins],
           fontSrc: ["'self'"],
         },
       },
     }),
   );
 
-  // CHANGE HERE: websites allowed to talk to this API.
+  // CHANGE HERE: websites allowed to talk to this API (FRONTEND_URL / WEB_ORIGIN env vars).
   const allowedOrigins = !config.production
-    ? [config.origin, 'http://localhost:5174', 'http://127.0.0.1:5174']
-    : [config.origin];
+    ? Array.from(
+        new Set([
+          ...config.allowedOrigins,
+          'http://localhost:5174',
+          'http://127.0.0.1:5174',
+          'http://localhost:3000',
+          'http://127.0.0.1:3000',
+        ]),
+      )
+    : config.allowedOrigins;
   app.use(cookieParser());
   app.enableCors({
     origin: allowedOrigins,
@@ -60,10 +68,23 @@ export async function createApp() {
   app.use('/api', createRequestSecurity(allowedOrigins));
   app.useGlobalFilters(new HttpErrorFilter());
 
-  // In production the API also serves the built website from dist/web.
+  // In production the API can also serve the built website from dist/web with SPA fallback.
   if (config.production && existsSync('dist/web/index.html')) {
     const express = await import('express');
-    app.use(express.default.static(join(process.cwd(), 'dist/web')));
+    const webDir = join(process.cwd(), 'dist/web');
+    const indexPath = join(webDir, 'index.html');
+    app.use(express.default.static(webDir));
+    app.use((req: any, res: any, next: any) => {
+      if (
+        req.method === 'GET' &&
+        !req.path.startsWith('/api') &&
+        req.path !== '/health' &&
+        String(req.headers.accept ?? '').includes('text/html')
+      ) {
+        return res.sendFile(indexPath);
+      }
+      next();
+    });
   }
   app.enableShutdownHooks();
   await app.init();
@@ -74,11 +95,9 @@ export async function createApp() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const app = await createApp();
-    await app.listen(
-      config.port,
-      process.env.HOST ?? (config.production ? '0.0.0.0' : '127.0.0.1'),
-    );
-    console.log(`CareerCompass API http://localhost:${config.port} (${config.mode})`);
+    const host = process.env.HOST ?? '0.0.0.0';
+    await app.listen(config.port, host);
+    console.log(`CareerCompass API listening on http://${host}:${config.port} (${config.mode})`);
   } catch (error) {
     console.error('CareerCompass startup failed:', (error as Error).message);
     process.exit(1);
