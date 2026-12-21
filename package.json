@@ -14,9 +14,9 @@
     "build": "npm run typecheck && tsc -p apps/api/tsconfig.build.json && vite build --config apps/web/vite.config.ts",
     "start": "node dist/api/apps/api/src/main.js",
     "test": "vitest run",
-    "db:setup": "tsx --tsconfig apps/api/tsconfig.json scripts/setup.ts",
-    "staff:role": "tsx --tsconfig apps/api/tsconfig.json scripts/staff-role.ts",
-    "evaluate": "tsx scripts/evaluate.ts",
+    "db:setup": "tsx --tsconfig apps/api/tsconfig.json scripts/run-database-setup.ts",
+    "staff:role": "tsx --tsconfig apps/api/tsconfig.json scripts/assign-staff-role.ts",
+    "evaluate": "tsx scripts/evaluate-recommendations.ts",
     "preview": "vite preview --config apps/web/vite.config.ts --host 127.0.0.1"
   },
   "dependencies": {

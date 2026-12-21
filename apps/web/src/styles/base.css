@@ -1,0 +1,301 @@
+/**
+ * FILE: apps/web/src/styles/base.css
+ * PURPOSE: Global look: colours (CSS variables), font, headings, form fields and buttons.
+ * USED BY: main.tsx (imported in order: base, layout, components, pages, responsive, counsellor-theme).
+ *
+ * HOW TO CHANGE (quick edits):
+ *  - To change the main colours -> edit the variables at the top of :root (--bg background, --panel card colour, --line borders, --muted grey text, --mint / --violet / --peach accents).
+ *  - To change the font -> the font-family at the top of :root.
+ *  - To change base text size -> font-size in :root.
+ *  - To restyle every button -> the `.button` rules below.
+ */
+:root {
+  font-family:
+    'DM Sans',
+    Segoe UI,
+    sans-serif;
+  color: #edf0f5;
+  background: #101216;
+  font-synthesis: none;
+  --bg: #101216;
+  --panel: #1a1d23;
+  --line: #2b3038;
+  --muted: #929ba9;
+  --mint: #b5f5c4;
+  --violet: #b1a2ff;
+  --peach: #f3bb99;
+  color-scheme: dark;
+  font-weight: 400;
+  font-size: 14px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  color: inherit;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+input,
+select,
+textarea {
+  border: 1px solid #373d48;
+  background: #14171c;
+  border-radius: 9px;
+  padding: 11px 13px;
+  color: #edf0f5;
+  min-width: 0;
+  max-width: 100%;
+  outline: none;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #707a88;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 3px #b5f5c412;
+}
+textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+select {
+  cursor: pointer;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--mint);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+input[type='range'] {
+  accent-color: var(--mint);
+  padding: 0;
+  box-shadow: none;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c9d0d9;
+  margin-bottom: 19px;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: Manrope, 'Segoe UI', sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: 29px;
+  line-height: 1.3;
+}
+h2 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+h3 {
+  font-size: 14px;
+  line-height: 1.5;
+}
+p {
+  line-height: 1.7;
+  color: var(--muted);
+}
+small {
+  font-size: 11px;
+}
+button {
+  border: 0;
+  background: none;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 4px;
+}
+fieldset {
+  min-width: 0;
+}
+svg {
+  flex-shrink: 0;
+}
+button svg {
+  vertical-align: middle;
+}
+::selection {
+  background: #b5f5c433;
+}
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a414b;
+  border-radius: 9px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border: 1px solid #3b414b;
+  background: #23272f;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.button:hover:not(:disabled) {
+  background: #303640;
+  transform: translateY(-1px);
+}
+.button.primary {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #183324;
+}
+.button.primary:hover:not(:disabled) {
+  background: #c9ffd5;
+}
+.button.ghost {
+  background: transparent;
+}
+.button.danger {
+  color: #ffb2ad;
+  border-color: #744845;
+  background: #482b2b;
+}
+.button.danger.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.button.selected {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: #b5f5c40b;
+}
+.button.full {
+  width: 100%;
+}
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: #a2acb9;
+}
+.icon-button:hover {
+  background: #2b3038;
+  color: #f4f6fa;
+}
+.text-button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--mint);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 0;
+}
+.text-button:hover {
+  color: #ddffe4;
+}
+.eyebrow,
+.tiny-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.65px;
+  text-transform: uppercase;
+  color: #919ba9;
+}
+.eyebrow {
+  display: block;
+  margin-bottom: 8px;
+}
+.mint-text,
+.mint {
+  color: var(--mint);
+}
+.muted,
+.subtle {
+  color: var(--muted);
+}
+.subtle {
+  font-size: 12px;
+}
+.fine-print {
+  font-size: 11px;
+  color: #8c96a4;
+  line-height: 1.75;
+}
+.error-text {
+  color: #ffb2ad;
+}
+.space-top {
+  margin-top: 24px;
+}
+.grow {
+  flex: 1;
+}
+.full {
+  width: 100%;
+}
+.sr-only {
+  position: absolute;
+  clip: rect(0, 0, 0, 0);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+}

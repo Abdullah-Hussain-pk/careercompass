@@ -76,14 +76,14 @@ npm.cmd run build
 npm.cmd start
 ```
 
-Production refuses demo mode and insecure cookies. `HOST` defaults to `0.0.0.0` in production and loopback in development. `PORT` defaults to 4001. The Dockerfile provides a two-stage build; run the database setup from a trusted development/operator environment before deploying. Docker deployment is supplied but was not executed during delivery. Provision provider backups, restore procedures, TLS and monitoring separately. The built-in rate limiter is per process; use a shared limiter before horizontal scaling.
+Production refuses demo mode and insecure cookies. `HOST` defaults to `0.0.0.0` in production and loopback in development. `PORT` defaults to 4001. The Dockerfile builds the API and web targets (`dist/api`, `dist/web`) and starts the API by default.
 
 ## Project structure
 
 ```text
-apps/web/src/         React UI, CSS and API client
-apps/api/src/         NestJS controller, authentication, services and storage
-packages/shared/     Domain types, questionnaire, scoring and starter careers
+apps/web/src/         React UI: App.tsx, pages/ (by role), components/, lib/, api/, styles/
+apps/api/src/         NestJS: controllers/, auth/, services/, schemas/, database/, config/, middleware/, filters/
+packages/shared/      riasec-types, assessment-questions, skill-catalog, scoring, scoring-weights, evaluation-metrics, starter-careers.data
 supabase/migrations/ PostgreSQL schema, constraints and RLS restrictions
 scripts/             Database setup, trusted role bootstrap and pilot evaluation
 tests/               Mathematics, API integration and snapshot tests
@@ -104,3 +104,8 @@ The score is a weighted similarity estimate, not a probability of success. Learn
 - [O*NET Interest Profiler background](https://www.onetcenter.org/reports/IP_Manual.html)
 
 The original DOCX and PPTX remain unchanged in Downloads. Their FastAPI technology proposal is superseded by the user’s React/NestJS/Supabase decision. Their benchmark and research claims are not presented as newly verified findings.
+
+
+## Quick guide for changes
+
+See docs/WHERE_TO_CHANGE.md for a table of common changes and the exact file to edit. Every source file starts with a header comment (FILE / PURPOSE / USED BY / HOW TO CHANGE).

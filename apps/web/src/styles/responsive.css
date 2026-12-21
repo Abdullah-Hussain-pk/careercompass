@@ -1,0 +1,1123 @@
+/**
+ * FILE: apps/web/src/styles/responsive.css
+ * PURPOSE: Screen-size rules (large desktop, tablet, phone) and the reduced-motion setting.
+ * USED BY: main.tsx (imported in order: base, layout, components, pages, responsive, counsellor-theme).
+ *
+ * HOW TO CHANGE (quick edits):
+ *  - To change when the layout switches to tablet/phone -> the max-width numbers in each @media line (1180px, 960px, 720px, 390px).
+ */
+@media (min-width: 1450px) {
+  .content {
+    padding: 40px 45px 0;
+  }
+  .topbar {
+    padding: 0 45px;
+  }
+  .hero-panel {
+    min-height: 325px;
+  }
+  .hero-copy {
+    padding: 38px 38px;
+  }
+  .hero-copy h2 {
+    font-size: 41px;
+  }
+  .hero-art {
+    right: 28px;
+    width: 400px;
+  }
+  .hero-caption {
+    font-size: 10px;
+  }
+  .hero-copy p {
+    font-size: 12px;
+    max-width: 420px;
+  }
+  .stat-card {
+    padding: 25px;
+  }
+  .stat-card strong {
+    font-size: 30px;
+  }
+  .stat-card small {
+    font-size: 10px;
+  }
+  .dashboard-columns {
+    grid-template-columns: 1fr 1.22fr;
+  }
+  .career-card {
+    padding: 24px;
+  }
+  .career-card > p {
+    font-size: 11px;
+  }
+  .next-move {
+    padding: 22px 0;
+  }
+  .next-move h3 {
+    font-size: 13px;
+  }
+  .next-move p {
+    font-size: 11px;
+  }
+  .radar {
+    max-width: 330px;
+  }
+}
+@media (max-width: 1180px) {
+  .sidebar {
+    width: 212px;
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  .brand-symbol {
+    width: 30px;
+    height: 30px;
+    margin-right: 7px;
+  }
+  .main {
+    margin-left: 212px;
+  }
+  .content {
+    padding: 28px 24px 0;
+  }
+  .topbar {
+    padding: 0 24px;
+  }
+  .sidebar-profile {
+    margin-left: -13px;
+    margin-right: -13px;
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+  .sidebar-note {
+    margin: 32px 4px 25px;
+    padding: 17px 12px;
+  }
+  .topbar-actions {
+    gap: 12px;
+  }
+  .search-box input {
+    width: 135px;
+  }
+  .hero-art {
+    right: -45px;
+    opacity: 0.85;
+  }
+  .hero-copy {
+    padding: 30px 26px;
+    width: 70%;
+  }
+  .hero-copy h2 {
+    font-size: 31px;
+  }
+  .hero-copy p {
+    max-width: 300px;
+  }
+  .hero-caption {
+    display: block;
+    margin: 12px 0 0;
+  }
+  .hero-panel {
+    min-height: 310px;
+  }
+  .hero-art .floating-label {
+    bottom: 45px;
+    left: 27%;
+  }
+  .stat-card {
+    padding: 17px;
+    gap: 6px;
+  }
+  .stat-card strong {
+    font-size: 21px;
+  }
+  .stat-icon {
+    width: 31px;
+    height: 31px;
+  }
+  .stat-card small {
+    font-size: 8px;
+  }
+  .stat-card > div > span {
+    font-size: 10px;
+  }
+  .dashboard-columns {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 16px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .panel-link {
+    width: calc(100% + 40px);
+    margin-left: -20px;
+  }
+  .career-card {
+    padding: 17px;
+  }
+  .career-top {
+    margin-bottom: 19px;
+  }
+  .career-card h3 {
+    font-size: 14px;
+  }
+  .career-card .eyebrow {
+    font-size: 7px;
+  }
+  .career-card .tags > span {
+    font-size: 8px;
+  }
+  .career-grid {
+    gap: 13px;
+  }
+  .card-footer {
+    font-size: 8px;
+  }
+  .match-pill {
+    font-size: 8px;
+  }
+  .assessment-layout {
+    grid-template-columns: 210px 1fr;
+    gap: 17px;
+  }
+  .questionnaire {
+    padding: 22px 17px;
+  }
+  .rating-options {
+    gap: 6px;
+  }
+  .rating-options small {
+    font-size: 7px;
+  }
+  .stats-grid.four {
+    grid-template-columns: 1fr 1fr;
+  }
+  .roadmap-layout {
+    grid-template-columns: 250px 1fr;
+    gap: 18px;
+  }
+  .milestone {
+    gap: 12px;
+  }
+  .filter-bar {
+    align-items: stretch;
+  }
+  .filter-controls {
+    margin-left: auto;
+  }
+  .auth-story {
+    padding: 35px;
+  }
+  .auth-orbit {
+    margin-left: 40px;
+  }
+  .auth-story h1 {
+    font-size: 48px;
+  }
+  .booking-actions {
+    max-width: 190px;
+  }
+  .availability-list {
+    grid-template-columns: 1fr;
+  }
+  .next-move {
+    gap: 10px;
+  }
+  .step-icon {
+    width: 29px;
+    height: 29px;
+  }
+  .next-move p {
+    font-size: 9px;
+  }
+  .next-move h3 {
+    font-size: 11px;
+  }
+  .upcoming-inline {
+    padding: 12px 10px;
+    gap: 8px;
+  }
+  .upcoming-inline p {
+    font-size: 8px;
+  }
+  .section-head h2 {
+    font-size: 15px;
+  }
+  .section-head p {
+    font-size: 10px;
+  }
+}
+@media (max-width: 960px) {
+  .topbar .search-box {
+    display: none;
+  }
+  .hero-art {
+    right: -75px;
+    opacity: 0.6;
+  }
+  .hero-copy {
+    width: 80%;
+  }
+  .hero-copy p {
+    max-width: 330px;
+  }
+  .dashboard-columns {
+    grid-template-columns: 1fr;
+  }
+  .interest-panel .radar {
+    max-width: 290px;
+  }
+  .interest-panel {
+    position: relative;
+  }
+  .next-move {
+    padding: 20px 0;
+  }
+  .next-move p {
+    font-size: 11px;
+  }
+  .next-move h3 {
+    font-size: 13px;
+  }
+  .upcoming-inline p {
+    font-size: 10px;
+  }
+  .career-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .career-card .eyebrow {
+    font-size: 8px;
+  }
+  .career-card .tags > span {
+    font-size: 9px;
+  }
+  .assessment-layout {
+    grid-template-columns: 1fr;
+  }
+  .assessment-aside {
+    position: static;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 17px;
+  }
+  .assessment-aside > h3,
+  .assessment-aside > p,
+  .assessment-aside > .assessment-progress,
+  .assessment-aside > .progress-track {
+    display: none;
+  }
+  .assessment-step {
+    width: auto;
+    flex: 1;
+    padding: 5px;
+    justify-content: center;
+  }
+  .assessment-step > div {
+    display: none;
+  }
+  .assessment-step > span {
+    width: 28px;
+    height: 28px;
+  }
+  .skills-form {
+    gap: 0 14px;
+  }
+  .roadmap-layout {
+    grid-template-columns: 1fr;
+  }
+  .roadmap-summary {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 25px;
+  }
+  .roadmap-summary .eyebrow {
+    grid-column: 1/-1;
+  }
+  .roadmap-summary select {
+    grid-column: 1/-1;
+  }
+  .roadmap-summary > .big-match {
+    margin: 0;
+    grid-column: 1;
+  }
+  .roadmap-summary > .muted {
+    grid-column: 1;
+  }
+  .roadmap-summary .roadmap-progress {
+    grid-column: 2;
+    grid-row: 3/5;
+    align-self: center;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .roadmap-summary h3 {
+    grid-column: 1/-1;
+    margin-top: 5px;
+  }
+  .roadmap-summary p {
+    grid-column: 1/-1;
+  }
+  .roadmap-summary .fine-print {
+    margin: 0;
+  }
+  .scoring-layout,
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+  .filter-controls {
+    width: 100%;
+    margin: 0;
+  }
+  .filter-controls .search-box {
+    flex: 1;
+  }
+  .filter-controls input {
+    width: 100%;
+  }
+  .page-heading h1 {
+    font-size: 25px;
+  }
+  .page-heading p {
+    font-size: 11px;
+  }
+  .booking-card {
+    flex-wrap: wrap;
+  }
+  .booking-actions {
+    width: 100%;
+    max-width: none;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 62px;
+  }
+  .context-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .auth-story h1 {
+    font-size: 40px;
+    letter-spacing: -2px;
+  }
+  .auth-story .brand {
+    font-size: 15px;
+  }
+  .auth-orbit {
+    margin-left: 5px;
+    width: 240px;
+  }
+  .orbit-tag.one {
+    left: -22px;
+    font-size: 8px;
+  }
+  .orbit-tag.two {
+    right: -15px;
+    font-size: 8px;
+  }
+  .auth-story {
+    padding: 30px;
+  }
+  .auth-form-side {
+    padding: 40px 28px;
+  }
+  .auth-form h2 {
+    font-size: 27px;
+  }
+  .auth-form .tiny-label {
+    font-size: 7px;
+  }
+  .auth-story-content > .eyebrow {
+    font-size: 7px;
+    letter-spacing: 1.2px;
+  }
+  .stats-grid {
+    gap: 10px;
+  }
+  .stat-card {
+    padding: 14px;
+    flex-direction: column-reverse;
+  }
+  .stat-card strong {
+    font-size: 21px;
+  }
+  .stat-card small {
+    font-size: 8px;
+  }
+  .stat-icon {
+    margin-bottom: 7px;
+  }
+  .stat-card > div > span {
+    font-size: 9px;
+  }
+  .page-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .page-footer > span:nth-child(2) {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .sidebar {
+    width: 232px;
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 35;
+    backdrop-filter: blur(3px);
+  }
+  .sidebar .brand {
+    font-size: 16px;
+  }
+  .main {
+    margin-left: 0;
+  }
+  .mobile-menu {
+    display: flex;
+    width: 28px;
+    margin-right: 2px;
+  }
+  .topbar {
+    height: 66px;
+    padding: 0 18px;
+  }
+  .breadcrumb {
+    gap: 7px;
+    font-size: 10px;
+  }
+  .topbar-actions {
+    gap: 8px;
+  }
+  .topbar-actions .avatar {
+    display: none;
+  }
+  .demo-badge {
+    font-size: 7px;
+    padding: 4px;
+  }
+  .content {
+    padding: 26px 18px 0;
+  }
+  .page-heading h1 {
+    font-size: 25px;
+    line-height: 1.35;
+  }
+  .page-heading {
+    margin-bottom: 22px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .page-heading .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+  .page-heading p {
+    font-size: 11px;
+    margin-top: 8px;
+    line-height: 1.8;
+  }
+  .hero-copy {
+    padding: 28px 24px;
+    width: 100%;
+  }
+  .hero-copy h2 {
+    font-size: 31px;
+  }
+  .hero-copy p {
+    max-width: 285px;
+    font-size: 10px;
+  }
+  .hero-art {
+    right: -148px;
+    opacity: 0.38;
+    width: 330px;
+  }
+  .hero-art .floating-label {
+    display: none;
+  }
+  .hero-copy .hero-kicker {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .hero-caption {
+    font-size: 8px;
+  }
+  .hero-panel {
+    min-height: 300px;
+  }
+  .stats-grid {
+    gap: 9px;
+    margin: 18px 0;
+  }
+  .stat-card {
+    padding: 13px 11px;
+    min-width: 0;
+  }
+  .stat-card strong {
+    font-size: 20px;
+    letter-spacing: -0.6px;
+    line-height: 1.4;
+  }
+  .stat-card > div > span {
+    font-size: 8px;
+  }
+  .stat-card small {
+    line-height: 1.6;
+    display: block;
+    font-size: 8px;
+  }
+  .stat-icon {
+    width: 29px;
+    height: 29px;
+  }
+  .stat-icon svg {
+    width: 17px;
+  }
+  .stats-grid.four {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stats-grid.four .stat-card {
+    flex-direction: row;
+  }
+  .stats-grid.four .stat-card strong {
+    font-size: 24px;
+  }
+  .panel {
+    padding: 21px;
+  }
+  .interest-panel {
+    padding-bottom: 0;
+  }
+  .panel-link {
+    width: calc(100% + 42px);
+    margin-left: -21px;
+  }
+  .career-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .career-card {
+    padding: 17px;
+  }
+  .career-card h3 {
+    font-size: 14px;
+  }
+  .career-top {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .career-card > p {
+    font-size: 10px;
+  }
+  .career-card .tags {
+    gap: 4px;
+  }
+  .career-card .tags > span {
+    font-size: 8px;
+  }
+  .card-footer {
+    font-size: 8px;
+  }
+  .section-head.outside {
+    margin-top: 26px;
+  }
+  .section-head h2 {
+    font-size: 16px;
+  }
+  .section-head p {
+    font-size: 10px;
+  }
+  .section-head .text-button {
+    font-size: 10px;
+  }
+  .results-label {
+    font-size: 9px;
+    gap: 15px;
+  }
+  .results-label span:last-child {
+    text-align: right;
+    max-width: 150px;
+  }
+  .tabs button {
+    font-size: 10px;
+    padding: 8px;
+  }
+  .filter-controls {
+    gap: 7px;
+  }
+  .filter-controls select {
+    max-width: 140px;
+    font-size: 10px;
+  }
+  .filter-controls .search-box {
+    min-width: 0;
+  }
+  .filter-controls input {
+    font-size: 10px;
+    min-width: 0;
+  }
+  .filter-controls .search-box svg {
+    width: 14px;
+  }
+  .questionnaire {
+    padding: 22px 16px;
+  }
+  .questionnaire .section-head {
+    gap: 10px;
+  }
+  .questionnaire .section-head h2 {
+    font-size: 18px;
+  }
+  .questionnaire .section-head p {
+    font-size: 10px;
+  }
+  .questionnaire .pill {
+    font-size: 8px;
+    padding: 4px;
+  }
+  .question legend {
+    font-size: 12px;
+  }
+  .rating-options {
+    gap: 6px;
+  }
+  .rating-options small {
+    font-size: 7px;
+  }
+  .rating-options label {
+    padding: 10px 2px;
+  }
+  .questionnaire-actions > span {
+    font-size: 9px;
+  }
+  .questionnaire-actions .button {
+    font-size: 10px;
+    padding: 10px 12px;
+  }
+  .questionnaire .skills-form label {
+    font-size: 11px;
+  }
+  .skills-form {
+    gap: 0 12px;
+  }
+  .skills-form select {
+    font-size: 10px;
+    padding: 10px 6px;
+  }
+  .milestone {
+    gap: 12px;
+    padding: 19px 16px;
+  }
+  .milestone-number {
+    width: 29px;
+    height: 29px;
+    font-size: 10px;
+  }
+  .milestone-body h3 {
+    font-size: 13px;
+  }
+  .milestone-body .pill {
+    font-size: 8px;
+    padding: 4px;
+  }
+  .milestone-body .section-head {
+    gap: 8px;
+  }
+  .milestone-body p {
+    font-size: 11px;
+  }
+  .resource-link {
+    font-size: 10px;
+    gap: 6px;
+  }
+  .milestone .checkbox-label {
+    font-size: 10px;
+  }
+  .modal {
+    padding: 22px 20px;
+    max-height: 92vh;
+  }
+  .modal-head h2 {
+    font-size: 19px;
+  }
+  .detail-columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .detail-score > strong {
+    font-size: 40px;
+  }
+  .detail-score h3 {
+    font-size: 13px;
+  }
+  .detail-score p {
+    font-size: 10px;
+  }
+  .factor-head {
+    font-size: 11px;
+  }
+  .factor-head strong {
+    font-size: 10px;
+  }
+  .feedback-actions {
+    gap: 8px;
+  }
+  .feedback-actions .button {
+    padding: 10px 11px;
+    font-size: 10px;
+  }
+  .feedback-actions label {
+    font-size: 9px;
+  }
+  .source-note {
+    flex-wrap: wrap;
+    font-size: 8px;
+  }
+  .booking-card {
+    gap: 12px;
+  }
+  .booking-actions {
+    padding-left: 0;
+  }
+  .booking-info p {
+    font-size: 10px;
+  }
+  .booking-card .booking-info h3 {
+    font-size: 13px;
+  }
+  .booking-card .avatar {
+    width: 37px;
+    height: 37px;
+    font-size: 11px;
+  }
+  .booking-steps > span {
+    font-size: 8px;
+    gap: 4px;
+  }
+  .booking-steps i {
+    width: 20px;
+    height: 20px;
+    font-size: 8px;
+  }
+  .slot-grid {
+    gap: 8px;
+  }
+  .slot-grid > button {
+    font-size: 10px;
+    gap: 7px;
+    padding: 12px 8px;
+  }
+  .slot-grid svg {
+    width: 14px;
+  }
+  .booking-review .compact-row {
+    font-size: 10px;
+    gap: 10px;
+  }
+  .context-grid {
+    grid-template-columns: 1fr;
+  }
+  .context-grid .radar {
+    max-width: 260px;
+  }
+  .form-grid {
+    gap: 0 13px;
+  }
+  .form-grid label {
+    font-size: 11px;
+  }
+  .form-grid input,
+  .form-grid select {
+    font-size: 11px;
+    padding: 11px 9px;
+  }
+  .skill-editor {
+    gap: 0 14px;
+  }
+  .skill-editor label {
+    font-size: 9px;
+  }
+  .skill-editor select {
+    font-size: 9px;
+    padding: 7px;
+    max-width: 97px;
+  }
+  .vector-editor label {
+    font-size: 10px;
+  }
+  .vector-editor {
+    gap: 0 10px;
+  }
+  .vector-editor input {
+    padding: 9px;
+  }
+  .inline-actions {
+    gap: 7px;
+  }
+  .inline-actions .button {
+    font-size: 10px;
+    padding: 9px 10px;
+  }
+  .proposal .section-head {
+    flex-wrap: wrap;
+  }
+  .proposal .section-head .inline-actions {
+    margin-left: auto;
+  }
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+  .auth-story {
+    min-height: 220px;
+    padding: 26px;
+    display: block;
+  }
+  .auth-story .brand {
+    font-size: 16px;
+  }
+  .auth-story-content {
+    padding-top: 35px;
+    margin: 0;
+  }
+  .auth-story h1 {
+    font-size: 34px;
+    letter-spacing: -1.7px;
+  }
+  .auth-story h1 br {
+    display: none;
+  }
+  .auth-story h1 br:after {
+    content: ' ';
+  }
+  .auth-story h1 span {
+    display: block;
+  }
+  .auth-story-content > .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.1px;
+    margin-bottom: 14px;
+  }
+  .auth-story-content > p {
+    font-size: 10px;
+    max-width: 300px;
+    margin-top: 14px;
+  }
+  .auth-orbit,
+  .auth-bottom {
+    display: none;
+  }
+  .auth-form-side {
+    padding: 35px 25px 25px;
+  }
+  .auth-form {
+    max-width: 420px;
+  }
+  .auth-form h2 {
+    font-size: 27px;
+  }
+  .auth-footnote {
+    margin-top: 28px;
+  }
+  .inline-form {
+    flex-wrap: wrap;
+    gap: 13px;
+  }
+  .inline-form label {
+    flex: 1;
+    min-width: 160px;
+  }
+  .inline-form .button {
+    font-size: 11px;
+  }
+  .availability-row {
+    font-size: 10px;
+    gap: 8px;
+  }
+  .notification-popover {
+    right: 15px;
+    top: 60px;
+  }
+  .settings-layout .panel {
+    padding: 22px 18px;
+  }
+  .profile-summary {
+    gap: 15px;
+  }
+  .profile-summary h2 {
+    font-size: 16px;
+  }
+  .profile-summary p {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+  .page-footer {
+    font-size: 7px;
+    padding: 24px 0;
+  }
+  .toast {
+    font-size: 11px;
+    padding: 13px 16px;
+    bottom: 15px;
+  }
+  .scoring-layout > section p {
+    font-size: 11px;
+  }
+  .source-note {
+    line-height: 1.6;
+  }
+  .next-panel .section-head p {
+    font-size: 10px;
+  }
+}
+@media (max-width: 390px) {
+  .content {
+    padding: 24px 14px 0;
+  }
+  .topbar {
+    padding: 0 14px;
+  }
+  .hero-copy {
+    padding: 26px 20px;
+  }
+  .hero-copy h2 {
+    font-size: 28px;
+  }
+  .hero-art {
+    right: -175px;
+  }
+  .page-heading h1 {
+    font-size: 23px;
+  }
+  .career-grid {
+    grid-template-columns: 1fr;
+  }
+  .career-top {
+    flex-wrap: nowrap;
+  }
+  .career-card {
+    padding: 20px;
+  }
+  .career-card h3 {
+    font-size: 16px;
+  }
+  .career-card > p {
+    font-size: 11px;
+  }
+  .career-card .eyebrow {
+    font-size: 8px;
+  }
+  .career-card .tags > span {
+    font-size: 9px;
+  }
+  .card-footer {
+    font-size: 9px;
+  }
+  .stat-card strong {
+    font-size: 17px;
+  }
+  .stat-card small {
+    font-size: 7px;
+  }
+  .stat-card > div > span {
+    font-size: 7px;
+  }
+  .stat-card {
+    padding: 11px 9px;
+  }
+  .stat-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .career-card .tags {
+    margin-top: 0;
+  }
+  .breadcrumb > span {
+    display: none;
+  }
+  .breadcrumb > svg {
+    display: none;
+  }
+  .demo-badge {
+    font-size: 6px;
+  }
+  .hero-copy p {
+    max-width: 250px;
+  }
+  .rating-options small {
+    display: none;
+  }
+  .rating-options label {
+    padding: 11px 5px;
+  }
+  .skills-form {
+    grid-template-columns: 1fr;
+  }
+  .booking-steps {
+    gap: 4px;
+  }
+  .booking-steps > span {
+    font-size: 7px;
+  }
+  .booking-steps i {
+    width: 17px;
+    height: 17px;
+  }
+  .slot-grid {
+    grid-template-columns: 1fr;
+  }
+  .skill-editor {
+    grid-template-columns: 1fr;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .vector-editor {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filter-controls {
+    flex-wrap: wrap;
+  }
+  .filter-controls .search-box {
+    width: 100%;
+    flex: auto;
+  }
+  .filter-controls select {
+    max-width: none;
+    width: 100%;
+  }
+  .context-grid {
+    gap: 15px;
+  }
+  .feedback-actions label {
+    width: 100%;
+    margin: 6px 0 0;
+  }
+  .sidebar-note {
+    margin-top: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

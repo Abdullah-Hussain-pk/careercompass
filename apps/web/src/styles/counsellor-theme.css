@@ -1,0 +1,356 @@
+/**
+ * FILE: apps/web/src/styles/counsellor-theme.css
+ * PURPOSE: Light colour theme used only inside the counsellor workspace (everything is scoped to `.role-counsellor`).
+ * USED BY: main.tsx (imported in order: base, layout, components, pages, responsive, counsellor-theme).
+ *
+ * HOW TO CHANGE (quick edits):
+ *  - To change counsellor colours -> edit the variables in `.role-counsellor` at the top.
+ *  - To make counsellors use the dark theme -> delete the import of this file in main.tsx.
+ */
+/* Light theme scoped to the counsellor workspace */
+body:has(.role-counsellor) {
+  background: #f6f8fb;
+  color: #1b2230;
+}
+.role-counsellor {
+  --bg: #f6f8fb;
+  --panel: #fff;
+  --line: #e3e8ee;
+  --muted: #5c6877;
+  color: #1b2230;
+  background: #f6f8fb;
+  color-scheme: light;
+  min-height: 100vh;
+}
+.role-counsellor ::-webkit-scrollbar-thumb {
+  background: #c6cfda;
+}
+.role-counsellor ::selection {
+  background: #b5f5c466;
+}
+.role-counsellor .sidebar {
+  background: #fff;
+  border-right-color: #e3e8ee;
+}
+.role-counsellor .brand-dot {
+  color: #127a45;
+}
+.role-counsellor .workspace-label {
+  color: #6b7787;
+}
+.role-counsellor .sidebar nav button {
+  color: #5c6877;
+}
+.role-counsellor .sidebar nav button:hover {
+  color: #111827;
+  background: #f1f4f8;
+}
+.role-counsellor .sidebar nav button.active {
+  color: #127a45;
+  background: #e8f6ee;
+  box-shadow: inset 2px 0 0 #22a061;
+}
+.role-counsellor .nav-count {
+  background: #e8f6ee;
+  color: #127a45;
+}
+.role-counsellor .sidebar-note {
+  border-color: #e3e8ee;
+  background: radial-gradient(ellipse at top left, #127a4508, transparent 70%);
+}
+.role-counsellor .sidebar-note button {
+  color: #127a45;
+}
+.role-counsellor .sidebar-bottom > button {
+  color: #5c6877;
+}
+.role-counsellor .sidebar-bottom > button:hover,
+.role-counsellor .sidebar-bottom > button.selected {
+  background: #f1f4f8;
+  color: #111827;
+}
+.role-counsellor .sidebar-profile div > span {
+  color: #6b7787;
+}
+.role-counsellor .avatar {
+  background: #efeaff;
+  color: #5b46b8;
+  border-color: #ddd4fb;
+}
+.role-counsellor .topbar {
+  background: #fff;
+  border-bottom-color: #e3e8ee;
+}
+.role-counsellor .breadcrumb {
+  color: #6b7787;
+}
+.role-counsellor .breadcrumb strong {
+  color: #1b2230;
+}
+.role-counsellor .icon-button {
+  color: #5c6877;
+}
+.role-counsellor .icon-button:hover {
+  background: #eef2f7;
+  color: #111827;
+}
+.role-counsellor .search-box {
+  background: #f2f5f9;
+  border-color: #e3e8ee;
+  color: #6b7787;
+}
+.role-counsellor .search-box kbd {
+  border-color: #dfe4eb;
+  color: #7b8796;
+}
+.role-counsellor .demo-badge {
+  border-color: #cfe6d8;
+  color: #2f6b47;
+}
+.role-counsellor .eyebrow,
+.role-counsellor .tiny-label {
+  color: #6b7787;
+}
+.role-counsellor .eyebrow.mint {
+  color: #127a45;
+}
+.role-counsellor .fine-print {
+  color: #6b7787;
+}
+.role-counsellor label {
+  color: #37414f;
+}
+.role-counsellor .text-button {
+  color: #127a45;
+}
+.role-counsellor .text-button:hover {
+  color: #0c5c33;
+}
+.role-counsellor input,
+.role-counsellor select,
+.role-counsellor textarea {
+  background: #fff;
+  border-color: #d8dee7;
+  color: #1b2230;
+}
+.role-counsellor input::placeholder,
+.role-counsellor textarea::placeholder {
+  color: #8b95a3;
+}
+.role-counsellor input:focus,
+.role-counsellor select:focus,
+.role-counsellor textarea:focus {
+  border-color: #22a061;
+  box-shadow: 0 0 0 3px #22a0611f;
+}
+.role-counsellor .button {
+  background: #f3f6fa;
+  border-color: #d8dee7;
+  color: #26313f;
+}
+.role-counsellor .button:hover:not(:disabled) {
+  background: #e9eef5;
+}
+.role-counsellor .button.primary {
+  background: #b5f5c4;
+  border-color: #9fe8b2;
+  color: #123024;
+}
+.role-counsellor .button.primary:hover:not(:disabled) {
+  background: #c9ffd5;
+}
+.role-counsellor .button.ghost {
+  background: transparent;
+}
+.role-counsellor .button.danger {
+  color: #a5403a;
+  border-color: #e8c6c3;
+  background: #fdf0ef;
+}
+.role-counsellor .button.danger.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.role-counsellor .button.selected {
+  border-color: #22a061;
+  color: #127a45;
+  background: #e8f6ee;
+}
+.role-counsellor .panel,
+.role-counsellor .stat-card {
+  background: #fff;
+  border-color: #e3e8ee;
+}
+.role-counsellor .stat-card > div > span {
+  color: #5c6877;
+}
+.role-counsellor .stat-card small {
+  color: #6b7787;
+}
+.role-counsellor .stat-icon {
+  background: #e8f6ee;
+  border-color: #d5ecdf;
+  color: #127a45;
+}
+.role-counsellor .stat-icon.violet {
+  background: #efeaff;
+  border-color: #ddd4fb;
+  color: #5b46b8;
+}
+.role-counsellor .stat-icon.peach {
+  background: #fdf1e8;
+  border-color: #f6ddc9;
+  color: #a95f2b;
+}
+.role-counsellor .stat-icon.blue {
+  background: #eaf5fc;
+  border-color: #d3e9f7;
+  color: #2b6f92;
+}
+.role-counsellor .pill {
+  border-color: #dfe4eb;
+  color: #5c6877;
+}
+.role-counsellor .status {
+  background: #efeaff;
+  color: #5b46b8;
+  border-color: #e0d8fb;
+}
+.role-counsellor .status.booked,
+.role-counsellor .status.available,
+.role-counsellor .status.approved {
+  background: #e8f6ee;
+  color: #127a45;
+  border-color: #d5ecdf;
+}
+.role-counsellor .status.pending {
+  color: #8a6114;
+  background: #fdf6e7;
+  border-color: #f3e3bd;
+}
+.role-counsellor .status.cancelled,
+.role-counsellor .status.rejected {
+  color: #a5403a;
+  background: #fdf1f0;
+  border-color: #f0d6d3;
+}
+.role-counsellor .sharing-status {
+  color: #5c6877;
+}
+.role-counsellor .availability-row > svg {
+  color: #7b8796;
+}
+.role-counsellor .privacy-message {
+  color: #43505f;
+}
+.role-counsellor .privacy-message svg {
+  color: #127a45;
+}
+.role-counsellor .tags > span {
+  border-color: #dfe4eb;
+  color: #4a5563;
+}
+.role-counsellor .compact-row > span:first-child {
+  color: #4a5563;
+}
+.role-counsellor .compact-row > span:last-child {
+  color: #5c6877;
+}
+.role-counsellor .empty > svg {
+  color: #7da58d;
+}
+.role-counsellor .section-head > svg {
+  color: #7b8796;
+}
+.role-counsellor .next-move {
+  border-bottom-color: #e9edf2;
+}
+.role-counsellor .next-move > svg:last-child {
+  color: #7b8796;
+}
+.role-counsellor .next-move:hover h3 {
+  color: #127a45;
+}
+.role-counsellor .slot-grid > button {
+  border-color: #d8dee7;
+}
+.role-counsellor .slot-grid > button.selected {
+  color: #127a45;
+  border-color: #22a061;
+  background: #e8f6ee;
+}
+.role-counsellor .counsellor-choice {
+  border-color: #d8dee7;
+  background: #fff;
+}
+.role-counsellor .counsellor-choice.selected {
+  border-color: #22a061;
+  background: #e8f6ee;
+}
+.role-counsellor .modal {
+  background: #fff;
+  border-color: #dfe4eb;
+  color: #1b2230;
+  box-shadow: 0 30px 120px #0b12201f;
+}
+.role-counsellor .modal-head {
+  border-bottom-color: #e3e8ee;
+}
+.role-counsellor .modal::backdrop {
+  background: #0b122066;
+}
+.role-counsellor .notification-popover {
+  background: #fff;
+  border-color: #dfe4eb;
+  box-shadow: 0 20px 70px #0b122014;
+}
+.role-counsellor .notice p {
+  color: #43505f;
+}
+.role-counsellor .notice small {
+  color: #6b7787;
+}
+.role-counsellor .notice.unread {
+  background: #f2faf5;
+}
+.role-counsellor .progress-track {
+  background: #e6ebf1;
+}
+.role-counsellor th {
+  color: #6b7787;
+  border-bottom-color: #e3e8ee;
+}
+.role-counsellor td {
+  color: #4a5563;
+  border-bottom-color: #edf0f4;
+}
+.role-counsellor td strong {
+  color: #1b2230;
+}
+.role-counsellor td small {
+  color: #6b7787;
+}
+.role-counsellor .bar-row > div:first-child {
+  color: #4a5563;
+}
+.role-counsellor .bar-row strong {
+  color: #1b2230;
+}
+.role-counsellor .radar [stroke='#363c43'] {
+  stroke: #e0e6ee;
+}
+.role-counsellor .radar [fill='#adb4bf'] {
+  fill: #5c6877;
+}
+.role-counsellor .radar [fill='#f5f7fb'] {
+  fill: #1b2230;
+}
+.role-counsellor .radar polygon[stroke='#b5f5c4'] {
+  stroke: #22a061;
+}
+.role-counsellor .radar circle[fill='#b5f5c4'] {
+  fill: #22a061;
+}
+.role-counsellor .toast {
+  box-shadow: 0 7px 50px #0b122026;
+}
