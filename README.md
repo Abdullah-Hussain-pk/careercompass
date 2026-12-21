@@ -78,7 +78,32 @@ npm.cmd start
 npm.cmd run start:chatbot
 ```
 
-Production refuses demo mode and insecure cookies. `HOST` defaults to `0.0.0.0` in production and loopback in development. `PORT` defaults to 4001. `CHATBOT_HOST` defaults to `127.0.0.1` and `CHATBOT_PORT` defaults to `5000`. The Dockerfile builds all three targets (`dist/api`, `dist/chatbot`, `dist/web`) and starts the API by default; run the chatbot as a second process/container (`node dist/chatbot/apps/chatbot/src/server.js`) so the browser can use the Career Assistant (if it is not running, the rest of the app keeps working and the assistant returns a friendly 503).
+Production refuses demo mode and insecure cookies. `HOST` defaults to `0.0.0.0`. `PORT` defaults to `3000` (set `PORT` in `.env` if you prefer another local port, such as `4001`; Vite automatically proxies `/api` to it). `GET /health` and `GET /api/health` return HTTP 200 `{ status: "ok", mode }` once the database answers.
+
+For **Render + Supabase deployment** (Blueprint `render.yaml`, `backend/Dockerfile`, `frontend/.env.example`, and click-by-click setup), see **[DEPLOY_GUIDE.md](DEPLOY_GUIDE.md)** and **[TESTING_LOG.md](TESTING_LOG.md)**.
+
+### Environment variables
+
+| Variable | Side | Default | Purpose |
+| --- | --- | --- | --- |
+| `APP_MODE` | Backend | `demo` | `demo` (local PGlite) or `supabase` (production PostgreSQL + Auth) |
+| `PORT` | Backend | `3000` | HTTP listen port |
+| `HOST` | Backend | `0.0.0.0` | Network interface to bind |
+| `FRONTEND_URL` | Backend | `http://localhost:5174` | Allowed CORS origin(s), comma-separated (`WEB_ORIGIN` also supported) |
+| `COOKIE_SECURE` | Backend | `false` | Set `true` behind HTTPS in production |
+| `COOKIE_SAMESITE` | Backend | `lax` | Set `none` when frontend and backend are on separate HTTPS domains |
+| `JWT_SECRET` | Backend | random | Signing secret for demo tokens |
+| `SUPABASE_URL` | Backend | — | Supabase project URL (`https://...`) |
+| `SUPABASE_ANON_KEY` | Backend | — | Supabase anon public key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Backend | — | Supabase service-role secret (backend only!) |
+| `DATABASE_URL` | Backend | — | Supabase PostgreSQL Session Pooler URI |
+| `DATABASE_SSL` | Backend | `true` | Enable SSL for PostgreSQL connections |
+| `CHATBOT_HOST` / `CHATBOT_PORT` | Backend | `127.0.0.1` / `5000` | Optional TCP chatbot server |
+| `VITE_API_URL` | Frontend | *(empty)* | Public HTTPS backend URL (leave empty for Vite proxy or single-origin deploy) |
+
+Templates with placeholder values live in `.env.example`, `backend/.env.example`, and `frontend/.env.example`.
+
+`CHATBOT_HOST` defaults to `127.0.0.1` and `CHATBOT_PORT` defaults to `5000`. The Dockerfile builds all three targets (`dist/api`, `dist/chatbot`, `dist/web`) and starts the API by default; `backend/Dockerfile` builds only the API and chatbot for split Render deployment. Run the chatbot as a second process/container (`node dist/chatbot/apps/chatbot/src/server.js`) so the browser can use the Career Assistant (if it is not running, the rest of the app keeps working and the assistant returns a friendly 503).
 
 ### Career Assistant socket demo (CLI)
 
