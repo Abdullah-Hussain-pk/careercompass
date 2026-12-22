@@ -91,8 +91,12 @@ export async function createApp() {
   return app;
 }
 
-// Start listening only when this file is run directly (not when imported by tests).
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// Start listening only when this file is run directly (not when imported by tests or Netlify Server).
+if (
+  !process.env.CAREERCOMPASS_EMBEDDED &&
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
   try {
     const app = await createApp();
     const host = process.env.HOST ?? '0.0.0.0';

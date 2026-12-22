@@ -47,7 +47,9 @@ export class Database {
           if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
         }
       }
-      const { PGlite } = await import('@electric-sql/pglite');
+      // Use a variable specifier so deployment bundlers do not inline PGlite (~20 MB, demo only).
+      const pglitePackage = '@electric-sql/pglite';
+      const { PGlite } = await import(pglitePackage);
       this.local = new PGlite({ loadDataDir });
       await this.local.waitReady;
       await this.migrate();

@@ -136,8 +136,12 @@ export function createChatbotServer(options: ChatbotServerOptions = {}) {
   return { server, shutdown };
 }
 
-// Start listening only when executed directly (not when imported by Vitest).
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// Start listening only when executed directly (not when imported by Vitest or Netlify Server).
+if (
+  !process.env.CAREERCOMPASS_EMBEDDED &&
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
   const host = process.env.CHATBOT_HOST ?? '127.0.0.1';
   const port = Number(process.env.CHATBOT_PORT ?? 5000);
   const { server, shutdown } = createChatbotServer();

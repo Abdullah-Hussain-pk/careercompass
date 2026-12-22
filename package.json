@@ -17,6 +17,7 @@
     "build:web": "vite build --config apps/web/vite.config.ts",
     "start": "node dist/api/apps/api/src/main.js",
     "start:chatbot": "node dist/chatbot/apps/chatbot/src/server.js",
+    "start:netlify": "node netlify/server/index.mjs",
     "test": "vitest run",
     "db:setup": "tsx --tsconfig apps/api/tsconfig.json scripts/run-database-setup.ts",
     "staff:role": "tsx --tsconfig apps/api/tsconfig.json scripts/assign-staff-role.ts",

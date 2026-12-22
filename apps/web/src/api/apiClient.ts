@@ -30,8 +30,14 @@ export async function api<T = any>(
       credentials: 'include',
       headers: { 'X-CareerCompass': '1' },
     });
-    if (refreshed.ok) return api<T>(path, method, body, false);
+    const refreshedType = refreshed.headers.get('content-type')?.toLowerCase() ?? '';
+    if (refreshed.ok && refreshedType.includes('application/json'))
+      return api<T>(path, method, body, false);
   }
+  if (response.status === 204) return undefined as T;
+  const contentType = response.headers.get('content-type')?.toLowerCase() ?? '';
+  if (!contentType.includes('application/json'))
+    throw new Error('Unexpected server response. Check that the API is running.');
   const data = await response
     .json()
     .catch(() => ({ message: 'Unexpected server response. Check that the API is running.' }));

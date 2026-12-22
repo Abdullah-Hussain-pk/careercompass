@@ -1,16 +1,15 @@
-# Netlify configuration for the CareerCompass React frontend (apps/web).
-# The NestJS API (apps/api) is deployed separately (e.g. Render) and is reached via VITE_API_URL.
+# Netlify configuration for CareerCompass: React website + NestJS API (Netlify Server).
+# The server entry is netlify/server/index.mjs; it imports the compiled files from
+# dist/api and dist/chatbot, so the build must compile all three targets.
 [build]
-  command = "npm run build:web"
+  command = "npm run build"
   publish = "dist/web"
 
 [build.environment]
-  NODE_VERSION = "22"
+  # Netlify Server requires Node.js 24 or later.
+  NODE_VERSION = "24"
   # Ensure Vite and TypeScript (devDependencies) are installed for the build.
   NPM_FLAGS = "--include=dev"
 
-# SPA fallback: return index.html for client-side routes instead of Netlify's 404 page.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No SPA redirect rule here: the app uses hash routing (#/page), and a /* -> /index.html
+# rewrite would run before Netlify Server and swallow /api/* requests.
