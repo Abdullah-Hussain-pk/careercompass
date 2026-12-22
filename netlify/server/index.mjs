@@ -11,12 +11,15 @@
  *  - Server routing: only /api/* and /health reach this process; static files are served by Netlify.
  */
 import './env.mjs';
+import http from 'node:http';
 import { createChatbotServer } from '../../dist/chatbot/apps/chatbot/src/server.js';
 import { createApp } from '../../dist/api/apps/api/src/main.js';
 
 export const config = {
   path: ['/api/*', '/health'],
 };
+
+const port = Number(process.env.PORT || 3000);
 
 // Start the Career Assistant TCP server on loopback. If it fails, the REST API still works.
 const chatbotHost = process.env.CHATBOT_HOST || '127.0.0.1';
@@ -38,12 +41,36 @@ try {
   );
 }
 
-const app = await createApp();
-const port = Number(process.env.PORT || 3000);
-await app.listen(port, '0.0.0.0');
-console.log(
-  `[netlify] CareerCompass API listening on 0.0.0.0:${port} (${process.env.APP_MODE})`,
-);
+let app;
+try {
+  app = await createApp();
+} catch (error) {
+  // A production Netlify deploy only publishes if its server starts. If configuration or the
+  // database is not ready yet, keep listening with clear JSON errors so the website still
+  // deploys and shows a helpful message instead of blocking the whole deploy.
+  const message = error instanceof Error ? error.message : String(error);
+  console.error(`[netlify] CareerCompass API could not start: ${message}`);
+  const fallback = http.createServer((_request, response) => {
+    response.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8' });
+    response.end(
+      JSON.stringify({ message: `CareerCompass API is not configured: ${message}` }),
+    );
+  });
+  await new Promise((resolve, reject) => {
+    fallback.once('error', reject);
+    fallback.listen(port, '0.0.0.0', resolve);
+  });
+  console.error(
+    `[netlify] Running in fallback mode on 0.0.0.0:${port}. Set the Netlify environment variables and redeploy.`,
+  );
+}
+
+if (app) {
+  await app.listen(port, '0.0.0.0');
+  console.log(
+    `[netlify] CareerCompass API listening on 0.0.0.0:${port} (${process.env.APP_MODE})`,
+  );
+}
 
 // Nest's enableShutdownHooks closes the app on SIGINT/SIGTERM; also close the chatbot listener.
 const stopChatbot = () => {
